@@ -1,0 +1,17 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm border-0">
+        <h1 class="h3 mb-4">New list</h1>
+
+        <%= simple_form_for @list do |f| %>
+          <%= f.input :name %>
+          <%= f.button :submit, class: "btn btn-brand w-100",
+                data: { turbo_submits_with: "Saving..." } %>
+        <% end %>
+
+        <%= link_to "Back to lists", lists_path, class: "mt-3 d-inline-block" %>
+      </div>
+    </div>
+  </div>
+</div>

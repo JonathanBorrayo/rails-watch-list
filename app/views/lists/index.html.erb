@@ -1,0 +1,23 @@
+<div class="hero">
+  <div class="container">
+    <h1>My watch lists</h1>
+    <p>Organize the movies you love and the ones you want to see.</p>
+    <%= link_to "New list", new_list_path, class: "btn btn-brand" %>
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <% @lists.each do |list| %>
+      <div class="col-md-4 mb-4">
+        <%= link_to list_path(list), class: "text-decoration-none" do %>
+          <div class="card list-card">
+            <div class="list-card-overlay">
+              <h5><%= list.name %></h5>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
